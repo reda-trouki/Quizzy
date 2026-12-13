@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Quizzy theme.
+ * Semantic tokens follow the shadcn/ui convention so every primitive in
+ * components/ui reads from the same source. Raw palette values live only here.
+ */
+:root {
+  --radius: 1rem;
+
+  --background: #eaf0ff;
+  --foreground: #17142b;
+  --card: #ffffff;
+  --card-foreground: #17142b;
+  --popover: #ffffff;
+  --popover-foreground: #17142b;
+  --primary: #3d5afe;
+  --primary-foreground: #ffffff;
+  --secondary: #ffd23f;
+  --secondary-foreground: #17142b;
+  --muted: #e4e8f8;
+  --muted-foreground: #3a3658;
+  --accent: #ff5c7a;
+  --accent-foreground: #17142b;
+  --destructive: #d93a40;
+  --success: #2ee6a6;
+  --success-foreground: #17142b;
+  --border: #17142b;
+  --input: #17142b;
+  --ring: #3d5afe;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Category palette (pastels that keep ink text above 7:1 contrast). */
+  --color-cat-science: #7adcf8;
+  --color-cat-geography: #7df0c4;
+  --color-cat-film: #ff8ca0;
+  --color-cat-sport: #ffe27a;
+  --color-cat-food: #ffb3d1;
+  --color-cat-tech: #c7b8ff;
+  --color-cat-history: #ffc48a;
+  --color-cat-music: #b5f26b;
+  --color-cat-other: #e4e8f8;
+
+  --font-sans: "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka Variable", "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  /* Sticker shadows: hard offset, no blur. */
+  --shadow-sticker-sm: 3px 3px 0 0 var(--foreground);
+  --shadow-sticker: 4px 4px 0 0 var(--foreground);
+  --shadow-sticker-lg: 6px 6px 0 0 var(--foreground);
+  --shadow-sticker-xl: 8px 8px 0 0 var(--foreground);
+
+  --animate-bob: bob 3s ease-in-out infinite;
+  --animate-wiggle: wiggle 3.6s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-pop: pop 0.4s ease-out both;
+  --animate-shake: shake 0.5s ease-in-out;
+  --animate-grow: grow 0.7s ease-out both;
+
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(-3deg);
+    }
+    50% {
+      transform: rotate(3deg);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(0.7);
+      opacity: 0;
+    }
+    70% {
+      transform: scale(1.05);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20% {
+      transform: translateX(-10px);
+    }
+    40% {
+      transform: translateX(10px);
+    }
+    60% {
+      transform: translateX(-6px);
+    }
+    80% {
+      transform: translateX(6px);
+    }
+  }
+  @keyframes grow {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-weight: 600;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold tracking-tight;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .bg-dots {
+    background-image: radial-gradient(color-mix(in srgb, var(--foreground) 14%, transparent) 2.5px, transparent 2.5px);
+    background-size: 30px 30px;
+  }
+  .bg-stripes {
+    background-image: repeating-linear-gradient(-45deg, var(--primary) 0 10px, color-mix(in srgb, var(--primary) 70%, white) 10px 20px);
+  }
+}
+
+/* Respect users who ask for less motion: no looping or entrance animation. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
